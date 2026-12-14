@@ -1,0 +1,2952 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillSwap • Peer Skill Exchange &amp; Time-Credit Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+              950: '#1e1b4b',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+        <!-- Brand & Primary Nav -->
+        <div class="flex items-center gap-4 sm:gap-6 flex-wrap">
+          <button
+            type="button"
+            data-nav-tab="Marketplace"
+            class="nav-tab-btn flex items-center gap-2.5 text-left group cursor-pointer"
+          >
+            <span class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-extrabold text-base shadow-sm group-hover:bg-brand-700 transition">
+              S
+            </span>
+            <div>
+              <div class="text-base font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">
+                SkillSwap
+              </div>
+              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+                Peer Time-Credit Exchange
+              </div>
+            </div>
+          </button>
+
+          <nav aria-label="Primary Navigation" class="flex items-center gap-1 sm:gap-1.5 flex-wrap">
+            <button
+              type="button"
+              data-nav-tab="Marketplace"
+              id="nav-btn-Marketplace"
+              class="nav-tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              Marketplace
+            </button>
+            <button
+              type="button"
+              data-nav-tab="Wallet"
+              id="nav-btn-Wallet"
+              class="nav-tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              Wallet
+            </button>
+            <button
+              type="button"
+              data-nav-tab="My Sessions"
+              id="nav-btn-My Sessions"
+              class="nav-tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              My Sessions
+            </button>
+            <button
+              type="button"
+              data-nav-tab="Mentor Desk"
+              id="nav-btn-Mentor Desk"
+              class="nav-tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              Mentor Desk
+            </button>
+          </nav>
+        </div>
+
+        <!-- Right Controls: Member Switcher, Theme Toggle, Reset Demo & Roll No Badge -->
+        <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+          <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+            <label for="member-switcher" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 hidden md:inline">
+              Member
+            </label>
+            <select
+              id="member-switcher"
+              aria-label="Switch demo member"
+              class="bg-transparent text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 focus:outline-none cursor-pointer"
+            ></select>
+            <span
+              id="header-balance-pill"
+              class="ml-1 px-2 py-0.5 rounded-lg bg-brand-600 text-white text-xs font-bold tabular-nums"
+            ></span>
+          </div>
+
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            aria-label="Toggle color theme"
+            class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
+          >
+            Theme
+          </button>
+
+          <button
+            type="button"
+            id="reset-demo-btn"
+            class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/50 hover:text-rose-700 dark:hover:text-rose-300 hover:border-rose-200 dark:hover:border-rose-800 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
+          >
+            Reset Demo
+          </button>
+
+          <!-- Required Top-Right Roll Number Badge -->
+          <div
+            id="roll-number-badge"
+            class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-brand-600 text-white text-xs font-extrabold tracking-wide shadow-xs tabular-nums select-all"
+          >
+            Roll No: 2601010008
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Container -->
+  <div
+    id="toast-container"
+    aria-live="polite"
+    class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-2 sm:px-0"
+  ></div>
+
+  <!-- Main Dynamic Application Container -->
+  <main id="app-main" class="flex-1"></main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div>
+        <strong>SkillSwap</strong> • Teach one hour, learn one hour, keep every credit honest.
+      </div>
+      <div class="tabular-nums font-semibold text-slate-700 dark:text-slate-300">
+        Roll No: 2601010008 • Local Storage Persisted
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Backdrop & Dialog -->
+  <div
+    id="modal-backdrop"
+    class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div
+      id="modal-card"
+      class="w-full max-w-xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto"
+    ></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS & DOMAIN RULES (SINGLE SOURCE OF TRUTH)
+    // =========================================================================
+    const STORAGE_KEY = 'skillswap_state_v1';
+    const STARTING_CREDITS = 10;
+    const MIN_CREDIT_COST = 1;
+    const MAX_CREDIT_COST = 5;
+    const MAX_ACTIVE_BOOKINGS = 3;
+    const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
+    const HOUR_MS = 60 * 60 * 1000;
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    const CATEGORIES = [
+      'Programming',
+      'Design',
+      'Languages',
+      'Music',
+      'Academics',
+      'Data & AI',
+    ];
+
+    // Ephemeral UI draft state (not persisted across reload unless needed)
+    let modalContext = null;
+    let draftOfferSlots = [];
+    const ratingDrafts = {};
+    let appState = null;
+
+    // =========================================================================
+    // 2. FORMATTING & UTILITY HELPERS
+    // =========================================================================
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatDateTimeFull(ms) {
+      const num = Number(ms);
+      if (!Number.isFinite(num)) return 'Invalid Time';
+      return new Date(num).toLocaleString(undefined, {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    }
+
+    function formatTimeOnly(ms) {
+      const num = Number(ms);
+      if (!Number.isFinite(num)) return '';
+      return new Date(num).toLocaleTimeString(undefined, {
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    }
+
+    function toLocalDatetimeInputValue(ms) {
+      const d = new Date(Number(ms));
+      const pad = (n) => String(n).padStart(2, '0');
+      const yyyy = d.getFullYear();
+      const mm = pad(d.getMonth() + 1);
+      const dd = pad(d.getDate());
+      const hh = pad(d.getHours());
+      const min = pad(d.getMinutes());
+      return `${yyyy}-${mm}-${dd}T${hh}:${min}`;
+    }
+
+    function generateBookingId(existingSessions = []) {
+      const used = new Set(existingSessions.map((s) => s.bookingId));
+      let code = '';
+      let attempts = 0;
+      do {
+        const randNum = Math.floor(100000 + Math.random() * 900000);
+        code = `BK-${randNum}`;
+        attempts += 1;
+      } while (used.has(code) && attempts < 50);
+      return code;
+    }
+
+    /**
+     * 2-Hour Cancellation Refund Rule:
+     * - >= 2 hours before startTime: 100% full refund
+     * - < 2 hours before startTime: 50% refund, rounded down (Math.floor)
+     */
+    function calculateRefundPreview(session, nowMs = Date.now()) {
+      const credits = Math.max(0, Number(session.credits || 0));
+      const diffMs = Number(session.startTime) - Number(nowMs);
+      const isAtLeastTwoHours = diffMs >= TWO_HOURS_MS;
+      const refundAmount = isAtLeastTwoHours ? credits : Math.floor(credits * 0.5);
+      return {
+        refundAmount,
+        isAtLeastTwoHours,
+        diffMs,
+      };
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      const isError = type === 'error';
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-semibold transition-all duration-200 ${
+        isError
+          ? 'bg-rose-600 text-white border-rose-700'
+          : 'bg-slate-900 dark:bg-brand-600 text-white border-slate-800 dark:border-brand-500'
+      }`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        setTimeout(() => toast.remove(), 220);
+      }, 3600);
+    }
+
+    // =========================================================================
+    // 3. SEED DATA & STATE RECONCILIATION / PERSISTENCE
+    // =========================================================================
+    function createSeedState() {
+      const now = Date.now();
+
+      const members = [
+        {
+          id: 'mem-aarav',
+          name: 'Aarav Sharma',
+          major: 'Computer Science • Year 3',
+          ledger: [
+            {
+              id: 'seed-led-a1',
+              type: 'Booking',
+              amount: -3,
+              bookingId: 'BK-510201',
+              sessionId: 'seed-sess-1',
+              skillTitle: 'Figma UI Wireframing & Auto-Layout',
+              timestamp: now - 3 * HOUR_MS,
+              note: 'Booked with Diya Nair',
+            },
+            {
+              id: 'seed-led-a2',
+              type: 'Booking',
+              amount: -2,
+              bookingId: 'BK-510202',
+              sessionId: 'seed-sess-2',
+              skillTitle: 'Conversational Spanish Drills',
+              timestamp: now - 2 * HOUR_MS,
+              note: 'Booked with Rohan Verma',
+            },
+          ],
+          balance: 10,
+        },
+        {
+          id: 'mem-diya',
+          name: 'Diya Nair',
+          major: 'Design & HCI • Year 2',
+          ledger: [
+            {
+              id: 'seed-led-d1',
+              type: 'Earning',
+              amount: 4,
+              bookingId: 'BK-409110',
+              sessionId: 'seed-sess-past-1',
+              skillTitle: 'Figma UI Wireframing & Auto-Layout',
+              timestamp: now - 26 * HOUR_MS,
+              note: 'Completed session with Kabir Joshi',
+            },
+          ],
+          balance: 10,
+        },
+        {
+          id: 'mem-rohan',
+          name: 'Rohan Verma',
+          major: 'Applied Math & Languages • Year 4',
+          ledger: [],
+          balance: 10,
+        },
+        {
+          id: 'mem-meera',
+          name: 'Meera Krishnan',
+          major: 'Data Science & Music • Year 3',
+          ledger: [],
+          balance: 10,
+        },
+        {
+          id: 'mem-kabir',
+          name: 'Kabir Joshi',
+          major: 'Economics & Backend • Year 2',
+          ledger: [
+            {
+              id: 'seed-led-k1',
+              type: 'Booking',
+              amount: -4,
+              bookingId: 'BK-409110',
+              sessionId: 'seed-sess-past-1',
+              skillTitle: 'Figma UI Wireframing & Auto-Layout',
+              timestamp: now - 28 * HOUR_MS,
+              note: 'Booked with Diya Nair',
+            },
+          ],
+          balance: 10,
+        },
+      ];
+
+      const makeSlot = (id, offsetMs, durationMins, bookedByLearnerId = null, sessionId = null) => {
+        const startTime = now + offsetMs;
+        return {
+          id,
+          startTime,
+          endTime: startTime + durationMins * 60 * 1000,
+          durationMins,
+          bookedByLearnerId,
+          sessionId,
+        };
+      };
+
+      const offers = [
+        {
+          id: 'offer-1',
+          title: 'Figma UI Wireframing & Auto-Layout',
+          mentorId: 'mem-diya',
+          mentorName: 'Diya Nair',
+          category: 'Design',
+          level: 'Beginner',
+          durationMins: 60,
+          creditCost: 3,
+          averageRating: 4.9,
+          ratingCount: 8,
+          baseRatingSum: 39.2,
+          slots: [
+            makeSlot('o1-s1', 45 * 60 * 1000, 60, 'mem-aarav', 'seed-sess-1'), // < 2h away for testing 50% refund rule
+            makeSlot('o1-s2', 18 * HOUR_MS, 60, null, null),
+            makeSlot('o1-s3', 2 * DAY_MS + 3 * HOUR_MS, 60, null, null),
+            makeSlot('o1-s4', 5 * DAY_MS + 2 * HOUR_MS, 60, null, null),
+          ],
+        },
+        {
+          id: 'offer-2',
+          title: 'Conversational Spanish Drills',
+          mentorId: 'mem-rohan',
+          mentorName: 'Rohan Verma',
+          category: 'Languages',
+          level: 'Beginner',
+          durationMins: 30,
+          creditCost: 2,
+          averageRating: 4.8,
+          ratingCount: 6,
+          baseRatingSum: 28.8,
+          slots: [
+            makeSlot('o2-s1', -25 * 60 * 1000, 30, 'mem-aarav', 'seed-sess-2'), // Started 25m ago -> ready for mentor completion test
+            makeSlot('o2-s2', 6 * HOUR_MS, 30, null, null),
+            makeSlot('o2-s3', 3 * DAY_MS + 4 * HOUR_MS, 30, null, null),
+          ],
+        },
+        {
+          id: 'offer-3',
+          title: 'Python Data Wrangling with Pandas',
+          mentorId: 'mem-meera',
+          mentorName: 'Meera Krishnan',
+          category: 'Data & AI',
+          level: 'Intermediate',
+          durationMins: 60,
+          creditCost: 4,
+          averageRating: 4.9,
+          ratingCount: 10,
+          baseRatingSum: 49.0,
+          slots: [
+            makeSlot('o3-s1', 5 * HOUR_MS, 60, null, null),
+            makeSlot('o3-s2', 2 * DAY_MS + 5 * HOUR_MS, 60, null, null),
+            makeSlot('o3-s3', 6 * DAY_MS + 1 * HOUR_MS, 60, null, null),
+          ],
+        },
+        {
+          id: 'offer-4',
+          title: 'Git, Branching & Clean Pull Requests',
+          mentorId: 'mem-aarav',
+          mentorName: 'Aarav Sharma',
+          category: 'Programming',
+          level: 'Beginner',
+          durationMins: 30,
+          creditCost: 1,
+          averageRating: 4.7,
+          ratingCount: 9,
+          baseRatingSum: 42.3,
+          slots: [
+            makeSlot('o4-s1', 4 * HOUR_MS, 30, null, null),
+            makeSlot('o4-s2', 1 * DAY_MS + 6 * HOUR_MS, 30, null, null),
+            makeSlot('o4-s3', 4 * DAY_MS + 3 * HOUR_MS, 30, null, null),
+          ],
+        },
+        {
+          id: 'offer-5',
+          title: 'Acoustic Guitar Fingerpicking Basics',
+          mentorId: 'mem-meera',
+          mentorName: 'Meera Krishnan',
+          category: 'Music',
+          level: 'Beginner',
+          durationMins: 30,
+          creditCost: 2,
+          averageRating: 4.6,
+          ratingCount: 5,
+          baseRatingSum: 23.0,
+          slots: [
+            makeSlot('o5-s1', 8 * HOUR_MS, 30, null, null),
+            makeSlot('o5-s2', 3 * DAY_MS + 2 * HOUR_MS, 30, null, null),
+          ],
+        },
+        {
+          id: 'offer-6',
+          title: 'Linear Algebra for Machine Learning',
+          mentorId: 'mem-rohan',
+          mentorName: 'Rohan Verma',
+          category: 'Academics',
+          level: 'Intermediate',
+          durationMins: 60,
+          creditCost: 3,
+          averageRating: 4.8,
+          ratingCount: 7,
+          baseRatingSum: 33.6,
+          slots: [
+            makeSlot('o6-s1', 10 * HOUR_MS, 60, null, null),
+            makeSlot('o6-s2', 4 * DAY_MS + 4 * HOUR_MS, 60, null, null),
+          ],
+        },
+        {
+          id: 'offer-7',
+          title: 'SQL Query Tuning & Indexing',
+          mentorId: 'mem-kabir',
+          mentorName: 'Kabir Joshi',
+          category: 'Programming',
+          level: 'Intermediate',
+          durationMins: 60,
+          creditCost: 3,
+          averageRating: 4.7,
+          ratingCount: 6,
+          baseRatingSum: 28.2,
+          slots: [
+            makeSlot('o7-s1', 7 * HOUR_MS, 60, null, null),
+            makeSlot('o7-s2', 2 * DAY_MS + 8 * HOUR_MS, 60, null, null),
+            makeSlot('o7-s3', 5 * DAY_MS + 5 * HOUR_MS, 60, null, null),
+          ],
+        },
+        {
+          id: 'offer-8',
+          title: 'Design Systems & Typography Hierarchy',
+          mentorId: 'mem-diya',
+          mentorName: 'Diya Nair',
+          category: 'Design',
+          level: 'Intermediate',
+          durationMins: 30,
+          creditCost: 2,
+          averageRating: 5.0,
+          ratingCount: 4,
+          baseRatingSum: 20.0,
+          slots: [
+            makeSlot('o8-s1', 12 * HOUR_MS, 30, null, null),
+            makeSlot('o8-s2', 3 * DAY_MS + 7 * HOUR_MS, 30, null, null),
+          ],
+        },
+        {
+          id: 'offer-9',
+          title: 'Japanese Hiragana, Katakana & Greetings',
+          mentorId: 'mem-rohan',
+          mentorName: 'Rohan Verma',
+          category: 'Languages',
+          level: 'Beginner',
+          durationMins: 30,
+          creditCost: 1,
+          averageRating: 4.5,
+          ratingCount: 4,
+          baseRatingSum: 18.0,
+          slots: [
+            // Intentionally all taken so "Fully Booked" state is immediately testable
+            makeSlot('o9-s1', 9 * HOUR_MS, 30, 'mem-meera', 'seed-sess-3'),
+            makeSlot('o9-s2', 2 * DAY_MS + 1 * HOUR_MS, 30, 'mem-kabir', 'seed-sess-4'),
+          ],
+        },
+        {
+          id: 'offer-10',
+          title: 'Dynamic Programming Problem Patterns',
+          mentorId: 'mem-aarav',
+          mentorName: 'Aarav Sharma',
+          category: 'Programming',
+          level: 'Advanced',
+          durationMins: 60,
+          creditCost: 5,
+          averageRating: 4.9,
+          ratingCount: 11,
+          baseRatingSum: 53.9,
+          slots: [
+            makeSlot('o10-s1', 14 * HOUR_MS, 60, null, null),
+            makeSlot('o10-s2', 4 * DAY_MS + 1 * HOUR_MS, 60, null, null),
+          ],
+        },
+        {
+          id: 'offer-11',
+          title: 'Microeconomics Elasticity & Game Theory',
+          mentorId: 'mem-kabir',
+          mentorName: 'Kabir Joshi',
+          category: 'Academics',
+          level: 'Intermediate',
+          durationMins: 30,
+          creditCost: 2,
+          averageRating: 4.4,
+          ratingCount: 5,
+          baseRatingSum: 22.0,
+          slots: [
+            makeSlot('o11-s1', 16 * HOUR_MS, 30, null, null),
+            makeSlot('o11-s2', 6 * DAY_MS + 3 * HOUR_MS, 30, null, null),
+          ],
+        },
+        {
+          id: 'offer-12',
+          title: 'Prompt Evaluation & RAG Basics',
+          mentorId: 'mem-meera',
+          mentorName: 'Meera Krishnan',
+          category: 'Data & AI',
+          level: 'Advanced',
+          durationMins: 60,
+          creditCost: 4,
+          averageRating: 4.8,
+          ratingCount: 7,
+          baseRatingSum: 33.6,
+          slots: [
+            makeSlot('o12-s1', 11 * HOUR_MS, 60, null, null),
+            makeSlot('o12-s2', 3 * DAY_MS + 9 * HOUR_MS, 60, null, null),
+          ],
+        },
+      ];
+
+      const sessions = [
+        {
+          id: 'seed-sess-1',
+          bookingId: 'BK-510201',
+          offerId: 'offer-1',
+          slotId: 'o1-s1',
+          skillTitle: 'Figma UI Wireframing & Auto-Layout',
+          category: 'Design',
+          mentorId: 'mem-diya',
+          mentorName: 'Diya Nair',
+          learnerId: 'mem-aarav',
+          learnerName: 'Aarav Sharma',
+          startTime: now + 45 * 60 * 1000,
+          endTime: now + 105 * 60 * 1000,
+          durationMins: 60,
+          credits: 3,
+          status: 'Booked',
+          rating: null,
+          createdAt: now - 3 * HOUR_MS,
+        },
+        {
+          id: 'seed-sess-2',
+          bookingId: 'BK-510202',
+          offerId: 'offer-2',
+          slotId: 'o2-s1',
+          skillTitle: 'Conversational Spanish Drills',
+          category: 'Languages',
+          mentorId: 'mem-rohan',
+          mentorName: 'Rohan Verma',
+          learnerId: 'mem-aarav',
+          learnerName: 'Aarav Sharma',
+          startTime: now - 25 * 60 * 1000,
+          endTime: now + 5 * 60 * 1000,
+          durationMins: 30,
+          credits: 2,
+          status: 'Booked',
+          rating: null,
+          createdAt: now - 2 * HOUR_MS,
+        },
+        {
+          id: 'seed-sess-past-1',
+          bookingId: 'BK-409110',
+          offerId: 'offer-1',
+          slotId: 'o1-past-1',
+          skillTitle: 'Figma UI Wireframing & Auto-Layout',
+          category: 'Design',
+          mentorId: 'mem-diya',
+          mentorName: 'Diya Nair',
+          learnerId: 'mem-kabir',
+          learnerName: 'Kabir Joshi',
+          startTime: now - 27 * HOUR_MS,
+          endTime: now - 26 * HOUR_MS,
+          durationMins: 60,
+          credits: 4,
+          status: 'Completed',
+          rating: null, // Ready for Kabir to test one-time rating
+          createdAt: now - 28 * HOUR_MS,
+        },
+        {
+          id: 'seed-sess-3',
+          bookingId: 'BK-510203',
+          offerId: 'offer-9',
+          slotId: 'o9-s1',
+          skillTitle: 'Japanese Hiragana, Katakana & Greetings',
+          category: 'Languages',
+          mentorId: 'mem-rohan',
+          mentorName: 'Rohan Verma',
+          learnerId: 'mem-meera',
+          learnerName: 'Meera Krishnan',
+          startTime: now + 9 * HOUR_MS,
+          endTime: now + 9 * HOUR_MS + 30 * 60 * 1000,
+          durationMins: 30,
+          credits: 1,
+          status: 'Booked',
+          rating: null,
+          createdAt: now - 4 * HOUR_MS,
+        },
+        {
+          id: 'seed-sess-4',
+          bookingId: 'BK-510204',
+          offerId: 'offer-9',
+          slotId: 'o9-s2',
+          skillTitle: 'Japanese Hiragana, Katakana & Greetings',
+          category: 'Languages',
+          mentorId: 'mem-rohan',
+          mentorName: 'Rohan Verma',
+          learnerId: 'mem-kabir',
+          learnerName: 'Kabir Joshi',
+          startTime: now + 2 * DAY_MS + HOUR_MS,
+          endTime: now + 2 * DAY_MS + 90 * 60 * 1000,
+          durationMins: 30,
+          credits: 1,
+          status: 'Booked',
+          rating: null,
+          createdAt: now - 5 * HOUR_MS,
+        },
+      ];
+
+      const rawState = {
+        activeTab: 'Marketplace',
+        activeMemberId: 'mem-aarav',
+        darkMode: false,
+        ledgerFilter: 'All',
+        sessionFilter: 'All',
+        sessionViewMode: 'list',
+        filters: {
+          search: '',
+          category: 'All',
+          level: 'All',
+          sort: 'rating-desc',
+        },
+        lastBookingConfirmation: null,
+        members,
+        offers,
+        sessions,
+      };
+
+      return reconcileState(rawState);
+    }
+
+    /**
+     * Reconciles every member's balance strictly as:
+     * balance = STARTING_CREDITS (10) + sum(ledger amounts)
+     */
+    function reconcileState(state) {
+      const safeMembers = Array.isArray(state?.members) && state.members.length > 0
+        ? state.members.map((m) => {
+            const ledger = Array.isArray(m.ledger) ? m.ledger : [];
+            const ledgerSum = ledger.reduce((sum, entry) => sum + Number(entry.amount || 0), 0);
+            return {
+              ...m,
+              ledger,
+              balance: STARTING_CREDITS + ledgerSum,
+            };
+          })
+        : [];
+
+      const activeMemberExists = safeMembers.some((m) => m.id === state?.activeMemberId);
+      const activeMemberId = activeMemberExists
+        ? state.activeMemberId
+        : (safeMembers[0]?.id || 'mem-aarav');
+
+      return {
+        activeTab: ['Marketplace', 'Wallet', 'My Sessions', 'Mentor Desk'].includes(state?.activeTab)
+          ? state.activeTab
+          : 'Marketplace',
+        activeMemberId,
+        darkMode: Boolean(state?.darkMode),
+        ledgerFilter: ['All', 'Booking', 'Refund', 'Earning'].includes(state?.ledgerFilter)
+          ? state.ledgerFilter
+          : 'All',
+        sessionFilter: ['All', 'Booked', 'Completed', 'Cancelled'].includes(state?.sessionFilter)
+          ? state.sessionFilter
+          : 'All',
+        sessionViewMode: ['list', 'agenda'].includes(state?.sessionViewMode)
+          ? state.sessionViewMode
+          : 'list',
+        filters: {
+          search: String(state?.filters?.search || ''),
+          category: String(state?.filters?.category || 'All'),
+          level: String(state?.filters?.level || 'All'),
+          sort: String(state?.filters?.sort || 'rating-desc'),
+        },
+        lastBookingConfirmation: state?.lastBookingConfirmation || null,
+        members: safeMembers,
+        offers: Array.isArray(state?.offers) ? state.offers : [],
+        sessions: Array.isArray(state?.sessions) ? state.sessions : [],
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createSeedState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.members) || !Array.isArray(parsed.offers)) {
+          return createSeedState();
+        }
+        return reconcileState(parsed);
+      } catch (err) {
+        return createSeedState();
+      }
+    }
+
+    function saveState(nextState) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+      } catch (err) {
+        // Ignore storage quota issues while keeping in-memory state intact
+      }
+    }
+
+    function commitState(nextState, toastMsg = null, toastType = 'success') {
+      appState = reconcileState(nextState);
+      saveState(appState);
+      renderApp();
+      if (toastMsg) {
+        showToast(toastMsg, toastType);
+      }
+    }
+
+    function getActiveMember() {
+      return (
+        appState.members.find((m) => m.id === appState.activeMemberId) ||
+        appState.members[0]
+      );
+    }
+
+    // =========================================================================
+    // 4. MODAL HELPERS
+    // =========================================================================
+    function openModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      if (backdrop) {
+        backdrop.classList.remove('hidden');
+      }
+    }
+
+    function closeModal() {
+      modalContext = null;
+      const backdrop = document.getElementById('modal-backdrop');
+      const card = document.getElementById('modal-card');
+      if (backdrop) {
+        backdrop.classList.add('hidden');
+      }
+      if (card) {
+        card.innerHTML = '';
+      }
+    }
+
+    function openBookingModal(offerId) {
+      const offer = appState.offers.find((o) => o.id === offerId);
+      if (!offer) return;
+      modalContext = {
+        type: 'book',
+        offerId,
+        selectedSlotId: null,
+        errorMsg: null,
+      };
+      renderBookingModalContent();
+      openModal();
+    }
+
+    // =========================================================================
+    // 5. RENDERING: HEADER, MARKETPLACE & BOOKING MODAL
+    // =========================================================================
+    function syncHeader(activeMember) {
+      document.documentElement.classList.toggle('dark', Boolean(appState.darkMode));
+
+      document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+        const tab = btn.getAttribute('data-nav-tab');
+        if (tab === 'Marketplace' && btn.classList.contains('group')) return; // brand button
+        const isActive = tab === appState.activeTab;
+        btn.className = `nav-tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${
+          isActive
+            ? 'bg-brand-600 text-white shadow-2xs'
+            : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+        }`;
+      });
+
+      const switcher = document.getElementById('member-switcher');
+      if (switcher) {
+        switcher.innerHTML = appState.members
+          .map(
+            (m) =>
+              `<option value="${escapeHtml(m.id)}" ${m.id === activeMember.id ? 'selected' : ''}>${escapeHtml(m.name)}</option>`
+          )
+          .join('');
+      }
+
+      const balPill = document.getElementById('header-balance-pill');
+      if (balPill) {
+        balPill.textContent = `${activeMember.balance} cr`;
+      }
+
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      if (themeBtn) {
+        themeBtn.textContent = appState.darkMode ? 'Light' : 'Dark';
+      }
+    }
+
+    function renderMarketplace(activeMember) {
+      const now = Date.now();
+      const { search, category, level, sort } = appState.filters;
+      const q = search.trim().toLowerCase();
+
+      // Recommendations based on categories the active member has booked previously
+      const bookedCategories = new Set(
+        appState.sessions
+          .filter((s) => s.learnerId === activeMember.id)
+          .map((s) => s.category)
+          .filter(Boolean)
+      );
+
+      const recommendedOffers = appState.offers
+        .filter((o) => {
+          if (o.mentorId === activeMember.id) return false;
+          const openCount = o.slots.filter((s) => !s.bookedByLearnerId && Number(s.startTime) > now).length;
+          if (openCount === 0) return false;
+          return bookedCategories.size > 0 ? bookedCategories.has(o.category) : o.averageRating >= 4.8;
+        })
+        .slice(0, 3);
+
+      // Filter & sort marketplace offers
+      const filteredOffers = appState.offers
+        .filter((offer) => {
+          const matchesSearch =
+            !q ||
+            String(offer.title).toLowerCase().includes(q) ||
+            String(offer.mentorName).toLowerCase().includes(q) ||
+            String(offer.category).toLowerCase().includes(q);
+          const matchesCategory = category === 'All' || offer.category === category;
+          const matchesLevel = level === 'All' || offer.level === level;
+          return matchesSearch && matchesCategory && matchesLevel;
+        })
+        .sort((a, b) => {
+          if (sort === 'cost-asc') return Number(a.creditCost) - Number(b.creditCost);
+          if (sort === 'cost-desc') return Number(b.creditCost) - Number(a.creditCost);
+          return Number(b.averageRating || 0) - Number(a.averageRating || 0);
+        });
+
+      // Leaderboard of top mentors by completed sessions
+      const mentorCompletedCounts = {};
+      appState.sessions.forEach((s) => {
+        if (s.status === 'Completed') {
+          mentorCompletedCounts[s.mentorId] = (mentorCompletedCounts[s.mentorId] || 0) + 1;
+        }
+      });
+
+      const topMentors = [...appState.members]
+        .map((m) => {
+          const offersCount = appState.offers.filter((o) => o.mentorId === m.id).length;
+          const completedCount = mentorCompletedCounts[m.id] || 0;
+          return {
+            ...m,
+            offersCount,
+            completedCount,
+          };
+        })
+        .sort((a, b) => b.completedCount - a.completedCount || b.offersCount - a.offersCount)
+        .slice(0, 3);
+
+      const confirmationBanner = appState.lastBookingConfirmation
+        ? `
+          <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                Booking Confirmed • ID: <span class="font-mono">${escapeHtml(appState.lastBookingConfirmation.bookingId)}</span>
+              </div>
+              <div class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                ${escapeHtml(appState.lastBookingConfirmation.skillTitle)} with ${escapeHtml(appState.lastBookingConfirmation.mentorName)}
+              </div>
+              <div class="text-xs text-slate-600 dark:text-slate-300 tabular-nums">
+                ${formatDateTimeFull(appState.lastBookingConfirmation.startTime)} • Deducted ${appState.lastBookingConfirmation.credits} credits
+              </div>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap shrink-0">
+              <button
+                type="button"
+                id="banner-goto-sessions"
+                class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer"
+              >
+                View My Sessions
+              </button>
+              <button
+                type="button"
+                id="banner-goto-wallet"
+                class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200 text-xs font-semibold transition cursor-pointer"
+              >
+                Check Wallet
+              </button>
+              <button
+                type="button"
+                id="banner-dismiss-conf"
+                aria-label="Dismiss confirmation"
+                class="px-2.5 py-2 rounded-xl text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-xs font-bold transition cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+        `
+        : '';
+
+      const renderOfferCard = (offer) => {
+        const openSlots = offer.slots.filter(
+          (s) => !s.bookedByLearnerId && Number(s.startTime) > now
+        );
+        const openCount = openSlots.length;
+        const isOwnOffer = offer.mentorId === activeMember.id;
+        const isFullyBooked = openCount === 0;
+
+        const levelColors = {
+          Beginner: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
+          Intermediate: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800',
+          Advanced: 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800',
+        };
+
+        return `
+          <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-2xs hover:shadow-md hover:border-brand-300 dark:hover:border-brand-700 transition flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300">
+                  ${escapeHtml(offer.category)}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${levelColors[offer.level] || ''}">
+                  ${escapeHtml(offer.level)}
+                </span>
+              </div>
+
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug">
+                  ${escapeHtml(offer.title)}
+                </h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  Mentor: <span class="font-semibold text-slate-700 dark:text-slate-200">${escapeHtml(offer.mentorName)}</span>
+                  ${isOwnOffer ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-300">Your Offer</span>' : ''}
+                </p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 pt-1 tabular-nums">
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                  <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Cost</div>
+                  <div class="text-sm font-extrabold text-brand-600 dark:text-brand-400 mt-0.5">${offer.creditCost} cr</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                  <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Duration</div>
+                  <div class="text-sm font-extrabold text-slate-800 dark:text-slate-200 mt-0.5">${offer.durationMins} min</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                  <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Rating</div>
+                  <div class="text-sm font-extrabold text-amber-600 dark:text-amber-400 mt-0.5">★ ${Number(offer.averageRating || 0).toFixed(1)}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div class="text-xs font-bold tabular-nums">
+                ${
+                  isFullyBooked
+                    ? `<span class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">Fully Booked</span>`
+                    : `<span class="text-emerald-700 dark:text-emerald-400">${openCount} open slot${openCount === 1 ? '' : 's'}</span>`
+                }
+              </div>
+
+              <button
+                type="button"
+                data-offer-id="${escapeHtml(offer.id)}"
+                ${isFullyBooked || isOwnOffer ? 'disabled' : ''}
+                class="book-offer-btn px-4 py-2 rounded-xl text-xs font-bold transition ${
+                  isFullyBooked || isOwnOffer
+                    ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed'
+                    : 'bg-brand-600 hover:bg-brand-700 text-white shadow-2xs cursor-pointer'
+                }"
+              >
+                ${isOwnOffer ? 'Own Offer' : isFullyBooked ? 'Fully Booked' : 'Book Slot'}
+              </button>
+            </div>
+          </article>
+        `;
+      };
+
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+          ${confirmationBanner}
+
+          <!-- Hero / Overview Strip -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xs mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div class="space-y-1.5 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 text-xs font-bold">
+                <span>Active Learner: ${escapeHtml(activeMember.name)}</span>
+                <span>•</span>
+                <span class="tabular-nums">${activeMember.balance} Credits Available</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Skill Marketplace
+              </h1>
+              <p class="text-sm text-slate-600 dark:text-slate-400">
+                Swap peer knowledge using time credits (1–5 credits per session). Every member starts with 10 credits and every ledger entry stays reconciled.
+              </p>
+            </div>
+
+            <!-- Top Mentors Compact Leaderboard -->
+            <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 lg:w-80 shrink-0 tabular-nums">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                Top Mentors (Completed Sessions)
+              </div>
+              <div class="space-y-1.5">
+                ${topMentors
+                  .map(
+                    (m, index) => `
+                      <div class="flex items-center justify-between text-xs">
+                        <span class="font-semibold text-slate-800 dark:text-slate-200">
+                          #${index + 1} ${escapeHtml(m.name)}
+                        </span>
+                        <span class="font-bold text-brand-600 dark:text-brand-400">
+                          ${m.completedCount} completed • ${m.offersCount} offers
+                        </span>
+                      </div>
+                    `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Search, Category Chips, Level & Sort Controls -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-2xs mb-6 space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+              <div class="md:col-span-6">
+                <label for="mp-search" class="sr-only">Search by skill title or mentor name</label>
+                <input
+                  id="mp-search"
+                  type="text"
+                  value="${escapeHtml(search)}"
+                  placeholder="Search by skill title or mentor name..."
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+                />
+              </div>
+
+              <div class="md:col-span-3">
+                <label for="mp-level" class="sr-only">Filter by level</label>
+                <select
+                  id="mp-level"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium text-slate-900 dark:text-white cursor-pointer"
+                >
+                  <option value="All" ${level === 'All' ? 'selected' : ''}>All Levels</option>
+                  <option value="Beginner" ${level === 'Beginner' ? 'selected' : ''}>Beginner</option>
+                  <option value="Intermediate" ${level === 'Intermediate' ? 'selected' : ''}>Intermediate</option>
+                  <option value="Advanced" ${level === 'Advanced' ? 'selected' : ''}>Advanced</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-3">
+                <label for="mp-sort" class="sr-only">Sort offers</label>
+                <select
+                  id="mp-sort"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium text-slate-900 dark:text-white cursor-pointer"
+                >
+                  <option value="rating-desc" ${sort === 'rating-desc' ? 'selected' : ''}>Sort: Rating (High → Low)</option>
+                  <option value="cost-asc" ${sort === 'cost-asc' ? 'selected' : ''}>Sort: Cost (Low → High)</option>
+                  <option value="cost-desc" ${sort === 'cost-desc' ? 'selected' : ''}>Sort: Cost (High → Low)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${['All', ...CATEGORIES]
+                  .map((cat) => {
+                    const active = category === cat;
+                    return `
+                      <button
+                        type="button"
+                        data-cat-chip="${escapeHtml(cat)}"
+                        class="mp-cat-chip px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                          active
+                            ? 'bg-brand-600 text-white shadow-2xs'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                        }"
+                      >
+                        ${escapeHtml(cat)}
+                      </button>
+                    `;
+                  })
+                  .join('')}
+              </div>
+
+              <button
+                type="button"
+                id="mp-clear-filters-btn"
+                class="text-xs font-semibold text-slate-500 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400 cursor-pointer"
+              >
+                Reset Filters
+              </button>
+            </div>
+          </div>
+
+          <!-- Recommended Strip -->
+          ${
+            recommendedOffers.length > 0
+              ? `
+                <div class="mb-7">
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      Recommended For ${escapeHtml(activeMember.name)}
+                    </h2>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    ${recommendedOffers.map(renderOfferCard).join('')}
+                  </div>
+                </div>
+              `
+              : ''
+          }
+
+          <!-- Main Offers Grid -->
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white tabular-nums">
+              All Skill Offers (${filteredOffers.length})
+            </h2>
+          </div>
+
+          ${
+            filteredOffers.length === 0
+              ? `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-12 text-center">
+                  <div class="text-base font-extrabold text-slate-900 dark:text-white">No matching skill offers</div>
+                  <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                    Try clearing your search text or changing the category/level filter.
+                  </p>
+                  <button
+                    type="button"
+                    id="mp-clear-filters-inline"
+                    class="mt-4 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition cursor-pointer"
+                  >
+                    Clear Search &amp; Filters
+                  </button>
+                </div>
+              `
+              : `
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  ${filteredOffers.map(renderOfferCard).join('')}
+                </div>
+              `
+          }
+        </section>
+      `;
+    }
+
+    function renderBookingModalContent() {
+      const card = document.getElementById('modal-card');
+      if (!card || !modalContext || modalContext.type !== 'book') return;
+
+      const now = Date.now();
+      const learner = getActiveMember();
+      const offer = appState.offers.find((o) => o.id === modalContext.offerId);
+      if (!offer) return;
+
+      const sevenDaysAhead = now + 7 * DAY_MS + 6 * HOUR_MS;
+      const availableSlots = offer.slots
+        .filter((s) => !s.bookedByLearnerId && Number(s.startTime) > now && Number(s.startTime) <= sevenDaysAhead)
+        .sort((a, b) => Number(a.startTime) - Number(b.startTime));
+
+      const isSelf = learner.id === offer.mentorId;
+      const hasInsufficientCredits = Number(learner.balance) < Number(offer.creditCost);
+      const activeBookedCount = appState.sessions.filter(
+        (s) => s.learnerId === learner.id && s.status === 'Booked'
+      ).length;
+
+      card.innerHTML = `
+        <div class="p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-1">
+              ${escapeHtml(offer.category)} • ${escapeHtml(offer.level)} • ${offer.durationMins} min
+            </div>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white leading-snug">
+              ${escapeHtml(offer.title)}
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
+              Mentor: <strong class="text-slate-700 dark:text-slate-200">${escapeHtml(offer.mentorName)}</strong> • Cost: <strong class="text-brand-600 dark:text-brand-400">${offer.creditCost} cr</strong> • Your Balance: <strong class="text-slate-800 dark:text-slate-200">${learner.balance} cr</strong> • Active: <strong class="text-slate-800 dark:text-slate-200">${activeBookedCount}/${MAX_ACTIVE_BOOKINGS}</strong>
+            </p>
+          </div>
+          <button
+            type="button"
+            id="modal-close-x-btn"
+            aria-label="Close modal"
+            class="px-2.5 py-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-bold transition cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-4">
+          ${
+            isSelf
+              ? `<div class="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs sm:text-sm font-semibold text-rose-700 dark:text-rose-300">
+                   You cannot book your own skill offer.
+                 </div>`
+              : ''
+          }
+
+          ${
+            !isSelf && hasInsufficientCredits
+              ? `<div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm font-semibold text-amber-800 dark:text-amber-300">
+                   Insufficient credits to book this session (requires ${offer.creditCost} cr, you have ${learner.balance} cr).
+                 </div>`
+              : ''
+          }
+
+          ${
+            modalContext.errorMsg
+              ? `<div id="booking-modal-error" class="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs sm:text-sm font-semibold text-rose-700 dark:text-rose-300">
+                   ${escapeHtml(modalContext.errorMsg)}
+                 </div>`
+              : ''
+          }
+
+          <div>
+            <div class="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
+              Select an Open Time Slot (${availableSlots.length} available)
+            </div>
+            ${
+              availableSlots.length === 0
+                ? `<div class="p-6 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-sm text-slate-500 dark:text-slate-400">
+                     No open upcoming slots available for this offer.
+                   </div>`
+                : `<div class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                     ${availableSlots
+                       .map((slot) => {
+                         const selected = modalContext.selectedSlotId === slot.id;
+                         return `
+                           <button
+                             type="button"
+                             data-pick-slot-id="${escapeHtml(slot.id)}"
+                             class="pick-slot-btn w-full text-left p-3.5 rounded-xl border transition flex items-center justify-between gap-3 cursor-pointer tabular-nums ${
+                               selected
+                                 ? 'border-brand-600 bg-brand-50 dark:bg-brand-950/70 text-brand-900 dark:text-brand-100 ring-2 ring-brand-500/30'
+                                 : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-brand-300 dark:hover:border-brand-700 text-slate-800 dark:text-slate-200'
+                             }"
+                           >
+                             <div>
+                               <div class="text-sm font-bold">${formatDateTimeFull(slot.startTime)} – ${formatTimeOnly(slot.endTime)}</div>
+                               <div class="text-xs text-slate-500 dark:text-slate-400">${slot.durationMins} minutes • 1 learner max</div>
+                             </div>
+                             <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${
+                               selected
+                                 ? 'bg-brand-600 text-white'
+                                 : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                             }">
+                               ${selected ? 'Selected' : 'Select'}
+                             </span>
+                           </button>
+                         `;
+                       })
+                       .join('')}
+                   </div>`
+            }
+          </div>
+        </div>
+
+        <div class="p-4 sm:px-6 bg-slate-50 dark:bg-slate-900/80 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-3">
+          <button
+            type="button"
+            id="modal-cancel-close-btn"
+            class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
+          >
+            Close
+          </button>
+          <button
+            type="button"
+            id="confirm-booking-btn"
+            ${availableSlots.length === 0 ? 'disabled' : ''}
+            class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold shadow-2xs transition cursor-pointer tabular-nums"
+          >
+            Confirm Booking (${offer.creditCost} cr)
+          </button>
+        </div>
+      `;
+
+      document.getElementById('modal-close-x-btn')?.addEventListener('click', closeModal);
+      document.getElementById('modal-cancel-close-btn')?.addEventListener('click', closeModal);
+
+      document.querySelectorAll('.pick-slot-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          modalContext = {
+            ...modalContext,
+            selectedSlotId: btn.getAttribute('data-pick-slot-id'),
+            errorMsg: null,
+          };
+          renderBookingModalContent();
+        });
+      });
+
+      document.getElementById('confirm-booking-btn')?.addEventListener('click', () => {
+        if (!modalContext.selectedSlotId) {
+          modalContext = {
+            ...modalContext,
+            errorMsg: 'Please choose a time slot before confirming your booking.',
+          };
+          renderBookingModalContent();
+          return;
+        }
+
+        const result = handleConfirmBooking(offer.id, modalContext.selectedSlotId);
+        if (!result.ok) {
+          modalContext = {
+            ...modalContext,
+            errorMsg: result.error,
+          };
+          renderBookingModalContent();
+          return;
+        }
+
+        closeModal();
+      });
+    }
+
+    // =========================================================================
+    // 6. CANCEL, RESET MODALS & WALLET / SESSIONS / MENTOR DESK VIEWS
+    // =========================================================================
+    function openCancelSessionModal(sessionId) {
+      const session = appState.sessions.find((s) => s.id === sessionId);
+      if (!session) return;
+      modalContext = { type: 'cancel', sessionId };
+      renderCancelModalContent();
+      openModal();
+    }
+
+    function renderCancelModalContent() {
+      const card = document.getElementById('modal-card');
+      if (!card || !modalContext || modalContext.type !== 'cancel') return;
+
+      const session = appState.sessions.find((s) => s.id === modalContext.sessionId);
+      if (!session) return;
+
+      const preview = calculateRefundPreview(session, Date.now());
+
+      card.innerHTML = `
+        <div class="p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-1">
+              Cancel Session • ${escapeHtml(session.bookingId)}
+            </div>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">
+              ${escapeHtml(session.skillTitle)}
+            </h2>
+          </div>
+          <button
+            type="button"
+            id="cancel-modal-x-btn"
+            aria-label="Close modal"
+            class="px-2.5 py-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-bold transition cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-4 text-sm">
+          <p class="text-slate-600 dark:text-slate-300 tabular-nums">
+            Scheduled for <strong>${formatDateTimeFull(session.startTime)}</strong> with <strong>${escapeHtml(session.mentorName)}</strong> (${session.credits} cr paid).
+          </p>
+          <div class="p-4 rounded-xl border tabular-nums ${
+            preview.isAtLeastTwoHours
+              ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
+              : 'bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300'
+          }">
+            <div class="font-bold">Refund Amount: +${preview.refundAmount} credit${preview.refundAmount === 1 ? '' : 's'}</div>
+            <div class="text-xs mt-1">
+              ${
+                preview.isAtLeastTwoHours
+                  ? 'Session starts in at least 2 hours — 100% credit refund applies and the slot reopens.'
+                  : 'Session starts in less than 2 hours — 50% refund (rounded down) applies and the slot reopens.'
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 sm:px-6 bg-slate-50 dark:bg-slate-900/80 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-3">
+          <button
+            type="button"
+            id="cancel-modal-keep-btn"
+            class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
+          >
+            Keep Session
+          </button>
+          <button
+            type="button"
+            id="confirm-cancel-session-btn"
+            class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold shadow-2xs transition cursor-pointer tabular-nums"
+          >
+            Confirm Cancellation (+${preview.refundAmount} cr)
+          </button>
+        </div>
+      `;
+
+      document.getElementById('cancel-modal-x-btn')?.addEventListener('click', closeModal);
+      document.getElementById('cancel-modal-keep-btn')?.addEventListener('click', closeModal);
+      document.getElementById('confirm-cancel-session-btn')?.addEventListener('click', () => {
+        handleCancelSession(session.id);
+      });
+    }
+
+    function openResetConfirmModal() {
+      modalContext = { type: 'reset' };
+      renderResetModalContent();
+      openModal();
+    }
+
+    function renderResetModalContent() {
+      const card = document.getElementById('modal-card');
+      if (!card || !modalContext || modalContext.type !== 'reset') return;
+
+      card.innerHTML = `
+        <div class="p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Reset Demo Data?</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              This restores all fictional members, offers, time slots, sessions, and ledger entries.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="reset-modal-x-btn"
+            aria-label="Close modal"
+            class="px-2.5 py-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-bold transition cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="p-4 sm:px-6 bg-slate-50 dark:bg-slate-900/80 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-3">
+          <button
+            type="button"
+            id="reset-modal-cancel-btn"
+            class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            id="reset-modal-confirm-btn"
+            class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-2xs transition cursor-pointer"
+          >
+            Reset Demo State
+          </button>
+        </div>
+      `;
+
+      document.getElementById('reset-modal-x-btn')?.addEventListener('click', closeModal);
+      document.getElementById('reset-modal-cancel-btn')?.addEventListener('click', closeModal);
+      document.getElementById('reset-modal-confirm-btn')?.addEventListener('click', handleResetDemo);
+    }
+
+    function renderWallet(activeMember) {
+      const ledger = Array.isArray(activeMember.ledger) ? [...activeMember.ledger] : [];
+      const ledgerSum = ledger.reduce((acc, entry) => acc + Number(entry.amount || 0), 0);
+      const reconciledBalance = STARTING_CREDITS + ledgerSum;
+      const isReconciled = Number(activeMember.balance) === reconciledBalance;
+
+      const totalEarned = ledger
+        .filter((e) => e.type === 'Earning' || (Number(e.amount) > 0 && e.type !== 'Refund'))
+        .reduce((acc, e) => acc + Math.max(0, Number(e.amount || 0)), 0);
+
+      const totalRefunded = ledger
+        .filter((e) => e.type === 'Refund')
+        .reduce((acc, e) => acc + Math.max(0, Number(e.amount || 0)), 0);
+
+      const totalBookedOut = ledger
+        .filter((e) => e.type === 'Booking')
+        .reduce((acc, e) => acc + Math.abs(Math.min(0, Number(e.amount || 0))), 0);
+
+      const netSpentOrHeld = Math.max(0, totalBookedOut - totalRefunded);
+
+      const filterType = appState.ledgerFilter || 'All';
+      const filteredLedger = ledger
+        .filter((entry) => filterType === 'All' || entry.type === filterType)
+        .sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0));
+
+      const typeBadgeClasses = {
+        Booking: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800',
+        Refund: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800',
+        Earning: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
+      };
+
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Credit Wallet
+              </h1>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                Live balance and complete transaction ledger for <span class="font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(activeMember.name)}</span>.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="px-3 py-1.5 rounded-xl text-xs font-bold border tabular-nums ${
+                isReconciled
+                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800'
+                  : 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800'
+              }">
+                ${isReconciled ? '✓ Reconciled: 10 + Ledger = Balance' : '⚠ Ledger Mismatch Detected'}
+              </span>
+
+              <button
+                type="button"
+                id="export-ledger-csv-btn"
+                class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
+              >
+                Export CSV
+              </button>
+            </div>
+          </div>
+
+          <!-- Summary Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-7 tabular-nums">
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Current Balance</div>
+              <div class="text-3xl font-extrabold text-brand-600 dark:text-brand-400 mt-1.5">${activeMember.balance} <span class="text-sm font-semibold">cr</span></div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Formula: 10 + (${ledgerSum >= 0 ? '+' : ''}${ledgerSum})</div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Starting Credits</div>
+              <div class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1.5">${STARTING_CREDITS} <span class="text-sm font-semibold">cr</span></div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Welcome grant per member</div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Earned</div>
+              <div class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1.5">+${totalEarned} <span class="text-sm font-semibold">cr</span></div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">From completed teaching sessions</div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Net Spent / Held</div>
+              <div class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1.5">${netSpentOrHeld} <span class="text-sm font-semibold">cr</span></div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Bookings minus refunds (${totalRefunded} cr refunded)</div>
+            </div>
+          </div>
+
+          <!-- Ledger Card -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Transaction Ledger</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Every booking, refund, and teaching earning recorded chronologically.</p>
+              </div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${['All', 'Booking', 'Refund', 'Earning']
+                  .map((type) => {
+                    const active = filterType === type;
+                    return `
+                      <button
+                        type="button"
+                        data-ledger-filter="${type}"
+                        class="ledger-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                          active
+                            ? 'bg-brand-600 text-white'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                        }"
+                      >
+                        ${type}
+                      </button>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+
+            ${
+              filteredLedger.length === 0
+                ? `
+                  <div class="p-10 text-center">
+                    <div class="text-sm font-bold text-slate-800 dark:text-slate-200">No ledger entries in this view</div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                      Book a session, cancel a booking, or complete a mentoring session to record credit movements.
+                    </p>
+                  </div>
+                `
+                : `
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse tabular-nums">
+                      <thead>
+                        <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                          <th class="py-3 px-4">Date &amp; Time</th>
+                          <th class="py-3 px-4">Type</th>
+                          <th class="py-3 px-4">Session &amp; Skill</th>
+                          <th class="py-3 px-4 text-right">Amount</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+                        ${filteredLedger
+                          .map((entry) => {
+                            const amt = Number(entry.amount || 0);
+                            const isPos = amt >= 0;
+                            return `
+                              <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/30 transition">
+                                <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">
+                                  ${formatDateTimeFull(entry.timestamp)}
+                                </td>
+                                <td class="py-3.5 px-4 whitespace-nowrap">
+                                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${
+                                    typeBadgeClasses[entry.type] || 'bg-slate-100 text-slate-700 border-slate-200'
+                                  }">
+                                    ${escapeHtml(entry.type)}
+                                  </span>
+                                </td>
+                                <td class="py-3.5 px-4">
+                                  <div class="font-semibold text-slate-900 dark:text-white">${escapeHtml(entry.skillTitle || 'Skill Session')}</div>
+                                  <div class="text-xs text-slate-500 dark:text-slate-400 font-mono">
+                                    ${escapeHtml(entry.bookingId || entry.sessionId || '')}${entry.note ? ` • ${escapeHtml(entry.note)}` : ''}
+                                  </div>
+                                </td>
+                                <td class="py-3.5 px-4 text-right font-extrabold whitespace-nowrap ${
+                                  isPos ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
+                                }">
+                                  ${isPos ? `+${amt}` : amt} cr
+                                </td>
+                              </tr>
+                            `;
+                          })
+                          .join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                `
+            }
+          </div>
+        </section>
+      `;
+    }
+
+    function renderMySessions(activeMember) {
+      const now = Date.now();
+      const filterStatus = appState.sessionFilter;
+      const viewMode = appState.sessionViewMode || 'list';
+
+      const statusStyles = {
+        Booked: 'bg-brand-50 text-brand-700 border-brand-200 dark:bg-brand-950/60 dark:text-brand-300 dark:border-brand-800',
+        Completed: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
+        Cancelled: 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700',
+      };
+
+      const mySessions = appState.sessions
+        .filter((s) => s.learnerId === activeMember.id)
+        .filter((s) => filterStatus === 'All' || s.status === filterStatus)
+        .sort((a, b) => Number(a.startTime) - Number(b.startTime));
+
+      const dayBuckets = Array.from({ length: 7 }, (_, idx) => {
+        const dayStart = new Date();
+        dayStart.setHours(0, 0, 0, 0);
+        const startMs = dayStart.getTime() + idx * DAY_MS;
+        const endMs = startMs + DAY_MS;
+        const items = mySessions.filter(
+          (s) => Number(s.startTime) >= startMs && Number(s.startTime) < endMs
+        );
+        return {
+          idx,
+          label: new Date(startMs).toLocaleDateString(undefined, {
+            weekday: 'short',
+            month: 'short',
+            day: 'numeric',
+          }),
+          items,
+        };
+      });
+
+      const renderSessionActions = (session) => {
+        if (session.status === 'Booked') {
+          const preview = calculateRefundPreview(session, now);
+          return `
+            <div class="flex flex-col sm:items-end gap-1.5">
+              <button
+                type="button"
+                data-cancel-session-id="${escapeHtml(session.id)}"
+                class="cancel-session-btn px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-xs font-bold transition cursor-pointer tabular-nums"
+              >
+                Cancel Session (Refund ${preview.refundAmount} cr)
+              </button>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                ${preview.isAtLeastTwoHours ? '≥ 2h left: 100% refund' : '< 2h left: 50% rounded-down refund'}
+              </span>
+            </div>
+          `;
+        }
+
+        if (session.status === 'Completed') {
+          if (typeof session.rating === 'number' && session.rating >= 1 && session.rating <= 5) {
+            return `
+              <div class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs font-bold text-amber-800 dark:text-amber-300 tabular-nums">
+                Rated ${session.rating} / 5 ★
+              </div>
+            `;
+          }
+
+          const draftRating = Number(ratingDrafts[session.id] || 5);
+          return `
+            <div class="flex items-center gap-2 flex-wrap tabular-nums">
+              <label for="rating-select-${escapeHtml(session.id)}" class="sr-only">Rate session from 1 to 5</label>
+              <select
+                id="rating-select-${escapeHtml(session.id)}"
+                data-rating-select-id="${escapeHtml(session.id)}"
+                class="rating-select px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold text-slate-800 dark:text-slate-100 cursor-pointer"
+              >
+                ${[5, 4, 3, 2, 1]
+                  .map((score) => `<option value="${score}" ${draftRating === score ? 'selected' : ''}>${score} ★</option>`)
+                  .join('')}
+              </select>
+              <button
+                type="button"
+                data-rate-session-id="${escapeHtml(session.id)}"
+                class="submit-rating-btn px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition cursor-pointer"
+              >
+                Submit Rating
+              </button>
+            </div>
+          `;
+        }
+
+        return `
+          <span class="text-xs font-medium text-slate-400 dark:text-slate-500">
+            Cancelled • Slot released
+          </span>
+        `;
+      };
+
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                My Sessions
+              </h1>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                Manage bookings, review 2-hour cancellation refunds, and rate completed sessions for <span class="font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(activeMember.name)}</span>.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+                <button
+                  type="button"
+                  data-session-view="list"
+                  class="session-view-btn px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                    viewMode === 'list' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs' : 'text-slate-600 dark:text-slate-400'
+                  }"
+                >
+                  List
+                </button>
+                <button
+                  type="button"
+                  data-session-view="agenda"
+                  class="session-view-btn px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                    viewMode === 'agenda' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs' : 'text-slate-600 dark:text-slate-400'
+                  }"
+                >
+                  7-Day Agenda
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Status Filter Tabs -->
+          <div class="flex items-center gap-1.5 flex-wrap mb-6">
+            ${['All', 'Booked', 'Completed', 'Cancelled']
+              .map((st) => {
+                const active = filterStatus === st;
+                return `
+                  <button
+                    type="button"
+                    data-session-filter="${st}"
+                    class="session-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                      active
+                        ? 'bg-brand-600 text-white shadow-2xs'
+                        : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }"
+                  >
+                    ${st}
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+
+          ${
+            mySessions.length === 0
+              ? `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-10 text-center">
+                  <div class="text-base font-extrabold text-slate-900 dark:text-white">No sessions found</div>
+                  <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                    ${
+                      filterStatus === 'All'
+                        ? 'You have not booked any sessions yet. Explore the Marketplace to book an open slot.'
+                        : `No sessions in "${filterStatus}" status for ${escapeHtml(activeMember.name)}.`
+                    }
+                  </p>
+                  <button
+                    type="button"
+                    data-nav-tab="Marketplace"
+                    class="nav-tab-btn mt-4 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition cursor-pointer"
+                  >
+                    Browse Marketplace
+                  </button>
+                </div>
+              `
+              : viewMode === 'agenda'
+                ? `
+                  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    ${dayBuckets
+                      .map(
+                        (day) => `
+                          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+                            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+                              ${day.label} (${day.items.length})
+                            </div>
+                            ${
+                              day.items.length === 0
+                                ? `<div class="text-xs text-slate-400 dark:text-slate-500 py-4 text-center border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">No sessions scheduled</div>`
+                                : `<div class="space-y-2.5">
+                                     ${day.items
+                                       .map(
+                                         (s) => `
+                                           <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 space-y-2 tabular-nums">
+                                             <div class="flex items-center justify-between gap-2">
+                                               <span class="font-mono text-[11px] font-bold text-slate-500 dark:text-slate-400">${escapeHtml(s.bookingId)}</span>
+                                               <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${statusStyles[s.status] || ''}">${escapeHtml(s.status)}</span>
+                                             </div>
+                                             <div class="text-xs font-bold text-slate-900 dark:text-white">${escapeHtml(s.skillTitle)}</div>
+                                             <div class="text-[11px] text-slate-600 dark:text-slate-400">
+                                               ${formatTimeOnly(s.startTime)} – ${formatTimeOnly(s.endTime)} • ${s.credits} cr • ${escapeHtml(s.mentorName)}
+                                             </div>
+                                             <div class="pt-1">${renderSessionActions(s)}</div>
+                                           </div>
+                                         `
+                                       )
+                                       .join('')}
+                                   </div>`
+                            }
+                          </div>
+                        `
+                      )
+                      .join('')}
+                  </div>
+                `
+                : `
+                  <div class="space-y-3">
+                    ${mySessions
+                      .map(
+                        (s) => `
+                          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4 tabular-nums">
+                            <div class="space-y-1">
+                              <div class="flex items-center gap-2.5 flex-wrap">
+                                <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                                  ${escapeHtml(s.bookingId)}
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold border ${statusStyles[s.status] || ''}">
+                                  ${escapeHtml(s.status)}
+                                </span>
+                                <span class="text-xs font-bold text-brand-600 dark:text-brand-400">
+                                  ${s.credits} credit${s.credits === 1 ? '' : 's'}
+                                </span>
+                              </div>
+                              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                                ${escapeHtml(s.skillTitle)}
+                              </h2>
+                              <div class="text-xs text-slate-600 dark:text-slate-400">
+                                Mentor: <strong class="text-slate-800 dark:text-slate-200">${escapeHtml(s.mentorName)}</strong> • Time: <strong class="text-slate-800 dark:text-slate-200">${formatDateTimeFull(s.startTime)} – ${formatTimeOnly(s.endTime)}</strong>
+                              </div>
+                            </div>
+
+                            <div class="shrink-0">
+                              ${renderSessionActions(s)}
+                            </div>
+                          </div>
+                        `
+                      )
+                      .join('')}
+                  </div>
+                `
+          }
+        </section>
+      `;
+    }
+
+    function renderMentorDesk(activeMember) {
+      const now = Date.now();
+      const myOffers = appState.offers.filter((o) => o.mentorId === activeMember.id);
+      const myOfferIds = new Set(myOffers.map((o) => o.id));
+
+      const incomingBookings = appState.sessions
+        .filter((s) => s.mentorId === activeMember.id || myOfferIds.has(s.offerId))
+        .sort((a, b) => Number(a.startTime) - Number(b.startTime));
+
+      const statusStyles = {
+        Booked: 'bg-brand-50 text-brand-700 border-brand-200 dark:bg-brand-950/60 dark:text-brand-300 dark:border-brand-800',
+        Completed: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
+        Cancelled: 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700',
+      };
+
+      const defaultSlotInput = toLocalDatetimeInputValue(now + 3 * HOUR_MS);
+
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+          <div class="mb-6">
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Mentor Desk
+            </h1>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Publish skill offers with future slots and mark started bookings completed to earn credits for <span class="font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(activeMember.name)}</span>.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Create New Skill Offer Form -->
+            <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xs">
+              <h2 class="text-lg font-extrabold text-slate-900 dark:text-white mb-1">Create Skill Offer</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
+                Set credit cost (1–5 cr), duration, and at least one future time slot over the next 7 days.
+              </p>
+
+              <div id="mentor-form-error" class="hidden mb-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs font-semibold text-rose-700 dark:text-rose-300"></div>
+
+              <form id="create-offer-form" class="space-y-4">
+                <div>
+                  <label for="offer-title-input" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    Skill Title
+                  </label>
+                  <input
+                    id="offer-title-input"
+                    name="title"
+                    type="text"
+                    placeholder="e.g., TypeScript Generics &amp; Patterns"
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="offer-category-select" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                      Category
+                    </label>
+                    <select
+                      id="offer-category-select"
+                      name="category"
+                      class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium text-slate-900 dark:text-white cursor-pointer"
+                    >
+                      ${CATEGORIES.map((c) => `<option value="${c}">${c}</option>`).join('')}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="offer-level-select" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                      Level
+                    </label>
+                    <select
+                      id="offer-level-select"
+                      name="level"
+                      class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium text-slate-900 dark:text-white cursor-pointer"
+                    >
+                      <option value="Beginner">Beginner</option>
+                      <option value="Intermediate">Intermediate</option>
+                      <option value="Advanced">Advanced</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="offer-duration-select" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                      Duration (minutes)
+                    </label>
+                    <select
+                      id="offer-duration-select"
+                      name="durationMins"
+                      class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium text-slate-900 dark:text-white cursor-pointer"
+                    >
+                      <option value="30">30 minutes</option>
+                      <option value="60">60 minutes</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="offer-credits-input" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                      Credit Cost (1–5)
+                    </label>
+                    <input
+                      id="offer-credits-input"
+                      name="creditCost"
+                      type="number"
+                      min="1"
+                      max="5"
+                      value="2"
+                      class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold text-slate-900 dark:text-white tabular-nums"
+                    />
+                  </div>
+                </div>
+
+                <!-- Dynamic Slot Builder -->
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 space-y-3">
+                  <div class="text-xs font-bold text-slate-700 dark:text-slate-200">
+                    Time Slots (${draftOfferSlots.length} added)
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row gap-2">
+                    <input
+                      id="draft-slot-datetime"
+                      type="datetime-local"
+                      value="${defaultSlotInput}"
+                      class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium text-slate-900 dark:text-white"
+                    />
+                    <button
+                      type="button"
+                      id="add-draft-slot-btn"
+                      class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 dark:bg-brand-600 dark:hover:bg-brand-700 text-white text-xs font-semibold transition cursor-pointer shrink-0"
+                    >
+                      Add Slot
+                    </button>
+                  </div>
+
+                  ${
+                    draftOfferSlots.length === 0
+                      ? `<div class="text-xs text-slate-500 dark:text-slate-400">No slots added yet. Add at least one future slot.</div>`
+                      : `<div class="space-y-1.5 max-h-36 overflow-y-auto">
+                           ${draftOfferSlots
+                             .map(
+                               (ms, idx) => `
+                                 <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs tabular-nums">
+                                   <span class="font-medium text-slate-800 dark:text-slate-200">${formatDateTimeFull(ms)}</span>
+                                   <button
+                                     type="button"
+                                     data-remove-slot-idx="${idx}"
+                                     class="remove-draft-slot-btn text-rose-600 dark:text-rose-400 hover:underline font-semibold cursor-pointer"
+                                   >
+                                     Remove
+                                   </button>
+                                 </div>
+                               `
+                             )
+                             .join('')}
+                         </div>`
+                  }
+                </div>
+
+                <button
+                  type="submit"
+                  id="create-offer-submit-btn"
+                  class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-2xs transition cursor-pointer"
+                >
+                  Publish Skill Offer
+                </button>
+              </form>
+            </div>
+
+            <!-- Incoming Bookings & Published Offers -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xs">
+                <h2 class="text-lg font-extrabold text-slate-900 dark:text-white mb-1">Incoming Bookings on My Offers</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
+                  Sorted chronologically by start time. Sessions can only be marked completed at or after their scheduled start time.
+                </p>
+
+                ${
+                  incomingBookings.length === 0
+                    ? `
+                      <div class="p-8 text-center border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">
+                        <div class="text-sm font-bold text-slate-800 dark:text-slate-200">No incoming bookings yet</div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                          When learners book slots on ${escapeHtml(activeMember.name)}'s offers, they appear here.
+                        </p>
+                      </div>
+                    `
+                    : `
+                      <div class="space-y-3 tabular-nums">
+                        ${incomingBookings
+                          .map((b) => {
+                            const canComplete = b.status === 'Booked' && now >= Number(b.startTime);
+                            const isFutureBooked = b.status === 'Booked' && now < Number(b.startTime);
+                            return `
+                              <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div class="space-y-1">
+                                  <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="font-mono text-xs font-bold text-slate-600 dark:text-slate-300">${escapeHtml(b.bookingId)}</span>
+                                    <span class="px-2 py-0.5 rounded-md text-xs font-bold border ${statusStyles[b.status] || ''}">${escapeHtml(b.status)}</span>
+                                    <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">+${b.credits} cr</span>
+                                  </div>
+                                  <div class="text-sm font-bold text-slate-900 dark:text-white">${escapeHtml(b.skillTitle)}</div>
+                                  <div class="text-xs text-slate-600 dark:text-slate-400">
+                                    Learner: <strong class="text-slate-800 dark:text-slate-200">${escapeHtml(b.learnerName)}</strong> • ${formatDateTimeFull(b.startTime)}
+                                  </div>
+                                </div>
+
+                                <div class="flex flex-col sm:items-end gap-1 shrink-0">
+                                  ${
+                                    b.status === 'Booked'
+                                      ? `
+                                          <button
+                                            type="button"
+                                            data-complete-session-id="${escapeHtml(b.id)}"
+                                            class="mark-completed-btn px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+                                              canComplete
+                                                ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs'
+                                                : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-600'
+                                            }"
+                                          >
+                                            Mark Completed
+                                          </button>
+                                          ${
+                                            isFutureBooked
+                                              ? `<span class="text-[11px] text-amber-600 dark:text-amber-400">Starts after now (will block if clicked early)</span>`
+                                              : `<span class="text-[11px] text-emerald-600 dark:text-emerald-400">Ready to complete</span>`
+                                          }
+                                        `
+                                      : `<span class="text-xs font-medium text-slate-400 dark:text-slate-500">No action available</span>`
+                                  }
+                                </div>
+                              </div>
+                            `;
+                          })
+                          .join('')}
+                      </div>
+                    `
+                }
+              </div>
+
+              <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xs">
+                <h2 class="text-base font-extrabold text-slate-900 dark:text-white mb-3">
+                  Published Offers (${myOffers.length})
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 tabular-nums">
+                  ${myOffers
+                    .map((o) => {
+                      const openSlots = o.slots.filter(
+                        (s) => !s.bookedByLearnerId && Number(s.startTime) > now
+                      ).length;
+                      return `
+                        <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
+                          <div class="text-xs font-bold text-brand-600 dark:text-brand-400">${escapeHtml(o.category)} • ${escapeHtml(o.level)}</div>
+                          <div class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">${escapeHtml(o.title)}</div>
+                          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                            ${o.creditCost} cr • ${o.durationMins} min • ${openSlots} open slot${openSlots === 1 ? '' : 's'}
+                          </div>
+                        </div>
+                      `;
+                    })
+                    .join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 7. ACTION HANDLERS & EVENT BINDING
+    // =========================================================================
+    function handleConfirmBooking(offerId, slotId) {
+      const now = Date.now();
+      const learner = getActiveMember();
+      const offer = appState.offers.find((o) => o.id === offerId);
+
+      if (!offer) {
+        return { ok: false, error: 'Selected skill offer could not be found.' };
+      }
+
+      if (learner.id === offer.mentorId) {
+        return { ok: false, error: 'You cannot book your own skill offer.' };
+      }
+
+      const slot = offer.slots.find((s) => s.id === slotId);
+      if (!slot || slot.bookedByLearnerId || Number(slot.startTime) <= now) {
+        return { ok: false, error: 'This time slot is already taken or in the past.' };
+      }
+
+      const activeBookings = appState.sessions.filter(
+        (s) => s.learnerId === learner.id && s.status === 'Booked'
+      );
+      if (activeBookings.length >= MAX_ACTIVE_BOOKINGS) {
+        return { ok: false, error: 'Active booking limit reached (maximum 3 active bookings at a time).' };
+      }
+
+      const reqStart = Number(slot.startTime);
+      const reqEnd = Number(slot.endTime);
+      const hasOverlap = activeBookings.some((existing) => {
+        const exStart = Number(existing.startTime);
+        const exEnd = Number(existing.endTime);
+        return reqStart < exEnd && reqEnd > exStart;
+      });
+      if (hasOverlap) {
+        return { ok: false, error: 'This slot overlaps with another session already on your schedule.' };
+      }
+
+      const creditCost = Number(offer.creditCost);
+      if (Number(learner.balance) < creditCost) {
+        return { ok: false, error: 'Insufficient credits to book this session.' };
+      }
+
+      const bookingId = generateBookingId(appState.sessions);
+      const sessionId = `sess-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+
+      const newSession = {
+        id: sessionId,
+        bookingId,
+        offerId: offer.id,
+        slotId: slot.id,
+        skillTitle: offer.title,
+        category: offer.category,
+        mentorId: offer.mentorId,
+        mentorName: offer.mentorName,
+        learnerId: learner.id,
+        learnerName: learner.name,
+        startTime: reqStart,
+        endTime: reqEnd,
+        durationMins: offer.durationMins,
+        credits: creditCost,
+        status: 'Booked',
+        rating: null,
+        createdAt: now,
+      };
+
+      const ledgerEntry = {
+        id: `led-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        type: 'Booking',
+        amount: -creditCost,
+        bookingId,
+        sessionId,
+        skillTitle: offer.title,
+        timestamp: now,
+        note: `Booked with ${offer.mentorName}`,
+      };
+
+      const updatedOffers = appState.offers.map((o) => {
+        if (o.id !== offer.id) return o;
+        return {
+          ...o,
+          slots: o.slots.map((s) =>
+            s.id === slot.id ? { ...s, bookedByLearnerId: learner.id, sessionId } : s
+          ),
+        };
+      });
+
+      const updatedMembers = appState.members.map((m) => {
+        if (m.id !== learner.id) return m;
+        return {
+          ...m,
+          ledger: [...(m.ledger || []), ledgerEntry],
+        };
+      });
+
+      commitState(
+        {
+          ...appState,
+          members: updatedMembers,
+          offers: updatedOffers,
+          sessions: [...appState.sessions, newSession],
+          lastBookingConfirmation: {
+            bookingId,
+            skillTitle: offer.title,
+            mentorName: offer.mentorName,
+            credits: creditCost,
+            startTime: reqStart,
+            endTime: reqEnd,
+          },
+        },
+        `Booking ${bookingId} confirmed! ${creditCost} credits deducted.`
+      );
+
+      return { ok: true, bookingId };
+    }
+
+    function handleCancelSession(sessionId) {
+      const now = Date.now();
+      const session = appState.sessions.find((s) => s.id === sessionId);
+      if (!session) {
+        showToast('Session not found.', 'error');
+        return;
+      }
+
+      if (session.status !== 'Booked') {
+        showToast('Only active Booked sessions can be cancelled.', 'error');
+        return;
+      }
+
+      const preview = calculateRefundPreview(session, now);
+
+      const updatedSessions = appState.sessions.map((s) =>
+        s.id === sessionId ? { ...s, status: 'Cancelled', cancelledAt: now } : s
+      );
+
+      const updatedOffers = appState.offers.map((o) => {
+        if (o.id !== session.offerId) return o;
+        return {
+          ...o,
+          slots: o.slots.map((slot) =>
+            slot.id === session.slotId || slot.sessionId === sessionId
+              ? { ...slot, bookedByLearnerId: null, sessionId: null }
+              : slot
+          ),
+        };
+      });
+
+      const refundEntry = {
+        id: `led-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        type: 'Refund',
+        amount: preview.refundAmount,
+        bookingId: session.bookingId,
+        sessionId: session.id,
+        skillTitle: session.skillTitle,
+        timestamp: now,
+        note: preview.isAtLeastTwoHours ? 'Full refund (≥ 2h before start)' : '50% refund rounded down (< 2h before start)',
+      };
+
+      const updatedMembers = appState.members.map((m) => {
+        if (m.id !== session.learnerId) return m;
+        return {
+          ...m,
+          ledger: [...(m.ledger || []), refundEntry],
+        };
+      });
+
+      closeModal();
+      commitState(
+        {
+          ...appState,
+          members: updatedMembers,
+          offers: updatedOffers,
+          sessions: updatedSessions,
+        },
+        `Session ${session.bookingId} cancelled. Refunded +${preview.refundAmount} credit${preview.refundAmount === 1 ? '' : 's'}.`
+      );
+    }
+
+    function handleSubmitRating(sessionId) {
+      const activeMember = getActiveMember();
+      const session = appState.sessions.find((s) => s.id === sessionId);
+      if (!session) {
+        showToast('Session not found.', 'error');
+        return;
+      }
+
+      if (session.learnerId !== activeMember.id) {
+        showToast('Only the learner who attended this session can rate it.', 'error');
+        return;
+      }
+
+      if (session.status !== 'Completed') {
+        showToast('You can only rate a session after it is marked Completed.', 'error');
+        return;
+      }
+
+      if (typeof session.rating === 'number' && session.rating >= 1 && session.rating <= 5) {
+        showToast('You have already submitted a rating for this session.', 'error');
+        return;
+      }
+
+      const rawScore = Number(ratingDrafts[sessionId] || 5);
+      if (!Number.isInteger(rawScore) || rawScore < 1 || rawScore > 5) {
+        showToast('Rating must be an integer between 1 and 5.', 'error');
+        return;
+      }
+
+      const updatedSessions = appState.sessions.map((s) =>
+        s.id === sessionId ? { ...s, rating: rawScore } : s
+      );
+
+      const allSessionRatingsForOffer = updatedSessions
+        .filter((s) => s.offerId === session.offerId && typeof s.rating === 'number')
+        .map((s) => Number(s.rating));
+
+      const updatedOffers = appState.offers.map((o) => {
+        if (o.id !== session.offerId) return o;
+        const baseSum = Number(o.baseRatingSum || Number(o.averageRating || 4.8) * Number(o.ratingCount || 1));
+        const baseCount = Number(o.ratingCount || 1);
+        const sessionSum = allSessionRatingsForOffer.reduce((acc, v) => acc + v, 0);
+        const newAvg = Number(((baseSum + sessionSum) / (baseCount + allSessionRatingsForOffer.length)).toFixed(1));
+        return {
+          ...o,
+          averageRating: newAvg,
+        };
+      });
+
+      delete ratingDrafts[sessionId];
+      commitState(
+        {
+          ...appState,
+          offers: updatedOffers,
+          sessions: updatedSessions,
+        },
+        `Rated "${session.skillTitle}" ${rawScore} ★. Offer rating updated.`
+      );
+    }
+
+    function handleCreateOffer(formEl) {
+      const errorBox = document.getElementById('mentor-form-error');
+      const showFormError = (msg) => {
+        if (errorBox) {
+          errorBox.textContent = msg;
+          errorBox.classList.remove('hidden');
+        }
+        showToast(msg, 'error');
+      };
+
+      const title = String(formEl.elements.title?.value || '').trim();
+      const category = String(formEl.elements.category?.value || CATEGORIES[0]);
+      const level = String(formEl.elements.level?.value || 'Beginner');
+      const durationMins = Number(formEl.elements.durationMins?.value || 30);
+      const creditCost = Number(formEl.elements.creditCost?.value);
+
+      if (!title) {
+        showFormError('Please enter a non-empty skill title.');
+        return;
+      }
+
+      if (![30, 60].includes(durationMins)) {
+        showFormError('Duration must be 30 or 60 minutes.');
+        return;
+      }
+
+      if (!Number.isInteger(creditCost) || creditCost < MIN_CREDIT_COST || creditCost > MAX_CREDIT_COST) {
+        showFormError('Credit cost must be an integer between 1 and 5 credits.');
+        return;
+      }
+
+      if (!Array.isArray(draftOfferSlots) || draftOfferSlots.length === 0) {
+        showFormError('Please add at least one future time slot before publishing.');
+        return;
+      }
+
+      const now = Date.now();
+      const validFutureSlots = draftOfferSlots.filter((ms) => Number(ms) > now);
+      if (validFutureSlots.length === 0) {
+        showFormError('All time slots must be in the future.');
+        return;
+      }
+
+      const mentor = getActiveMember();
+      const offerId = `offer-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      const slots = validFutureSlots
+        .sort((a, b) => Number(a) - Number(b))
+        .map((startMs, idx) => ({
+          id: `${offerId}-slot-${idx + 1}`,
+          startTime: Number(startMs),
+          endTime: Number(startMs) + durationMins * 60 * 1000,
+          durationMins,
+          bookedByLearnerId: null,
+          sessionId: null,
+        }));
+
+      const newOffer = {
+        id: offerId,
+        title,
+        mentorId: mentor.id,
+        mentorName: mentor.name,
+        category,
+        level,
+        durationMins,
+        creditCost,
+        averageRating: 5.0,
+        ratingCount: 1,
+        baseRatingSum: 5.0,
+        slots,
+      };
+
+      draftOfferSlots = [];
+      commitState(
+        {
+          ...appState,
+          offers: [newOffer, ...appState.offers],
+        },
+        `Published "${title}" with ${slots.length} slot${slots.length === 1 ? '' : 's'}.`
+      );
+    }
+
+    function handleMarkCompleted(sessionId) {
+      const now = Date.now();
+      const session = appState.sessions.find((s) => s.id === sessionId);
+      if (!session) {
+        showToast('Session not found.', 'error');
+        return;
+      }
+
+      if (session.status === 'Cancelled') {
+        showToast('Cancelled sessions cannot be marked completed.', 'error');
+        return;
+      }
+
+      if (session.status !== 'Booked') {
+        showToast('Only Booked sessions can be marked completed.', 'error');
+        return;
+      }
+
+      if (now < Number(session.startTime)) {
+        showToast('Sessions can only be marked completed after their scheduled start time.', 'error');
+        return;
+      }
+
+      const earnAmount = Number(session.credits);
+      const updatedSessions = appState.sessions.map((s) =>
+        s.id === sessionId ? { ...s, status: 'Completed', completedAt: now } : s
+      );
+
+      const earningEntry = {
+        id: `led-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        type: 'Earning',
+        amount: earnAmount,
+        bookingId: session.bookingId,
+        sessionId: session.id,
+        skillTitle: session.skillTitle,
+        timestamp: now,
+        note: `Completed session with ${session.learnerName}`,
+      };
+
+      const updatedMembers = appState.members.map((m) => {
+        if (m.id !== session.mentorId) return m;
+        return {
+          ...m,
+          ledger: [...(m.ledger || []), earningEntry],
+        };
+      });
+
+      commitState(
+        {
+          ...appState,
+          members: updatedMembers,
+          sessions: updatedSessions,
+        },
+        `Session ${session.bookingId} marked Completed! +${earnAmount} credits added to mentor wallet.`
+      );
+    }
+
+    function handleResetDemo() {
+      const fresh = createSeedState();
+      draftOfferSlots = [];
+      closeModal();
+      commitState(fresh, 'Demo data reset to initial seed state.');
+    }
+
+    function handleExportLedgerCsv() {
+      const member = getActiveMember();
+      const rows = [
+        ['Date', 'Type', 'Booking ID', 'Skill', 'Amount', 'Note'],
+        ...(member.ledger || []).map((e) => [
+          new Date(Number(e.timestamp || Date.now())).toISOString(),
+          e.type || '',
+          e.bookingId || '',
+          e.skillTitle || '',
+          String(e.amount ?? 0),
+          e.note || '',
+        ]),
+      ];
+
+      const csvContent = rows
+        .map((r) => r.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      try {
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', `skillswap-ledger-${member.id}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Ledger exported as CSV.', 'success');
+      } catch (err) {
+        showToast('Could not download CSV in this browser context.', 'error');
+      }
+    }
+
+    function renderApp() {
+      const main = document.getElementById('app-main');
+      if (!main || !appState) return;
+
+      const activeMember = getActiveMember();
+      syncHeader(activeMember);
+
+      if (appState.activeTab === 'Wallet') {
+        main.innerHTML = renderWallet(activeMember);
+      } else if (appState.activeTab === 'My Sessions') {
+        main.innerHTML = renderMySessions(activeMember);
+      } else if (appState.activeTab === 'Mentor Desk') {
+        main.innerHTML = renderMentorDesk(activeMember);
+      } else {
+        main.innerHTML = renderMarketplace(activeMember);
+      }
+
+      bindGlobalEvents();
+    }
+
+    function bindGlobalEvents() {
+      document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-nav-tab');
+          if (tab) {
+            commitState({ ...appState, activeTab: tab });
+          }
+        });
+      });
+
+      const memberSelect = document.getElementById('member-switcher');
+      if (memberSelect) {
+        memberSelect.addEventListener('change', (e) => {
+          const nextId = e.target.value;
+          const chosen = appState.members.find((m) => m.id === nextId);
+          commitState(
+            { ...appState, activeMemberId: nextId },
+            chosen ? `Switched active member to ${chosen.name}.` : undefined
+          );
+        });
+      }
+
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          commitState({ ...appState, darkMode: !appState.darkMode });
+        });
+      }
+
+      const resetBtn = document.getElementById('reset-demo-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', openResetConfirmModal);
+      }
+
+      const searchInput = document.getElementById('mp-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          appState = {
+            ...appState,
+            filters: { ...appState.filters, search: e.target.value },
+          };
+          saveState(appState);
+          renderApp();
+          const restoredInput = document.getElementById('mp-search');
+          if (restoredInput) {
+            restoredInput.focus();
+            restoredInput.setSelectionRange(restoredInput.value.length, restoredInput.value.length);
+          }
+        });
+      }
+
+      const levelSelect = document.getElementById('mp-level');
+      if (levelSelect) {
+        levelSelect.addEventListener('change', (e) => {
+          commitState({
+            ...appState,
+            filters: { ...appState.filters, level: e.target.value },
+          });
+        });
+      }
+
+      const sortSelect = document.getElementById('mp-sort');
+      if (sortSelect) {
+        sortSelect.addEventListener('change', (e) => {
+          commitState({
+            ...appState,
+            filters: { ...appState.filters, sort: e.target.value },
+          });
+        });
+      }
+
+      document.querySelectorAll('.mp-cat-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const cat = chip.getAttribute('data-cat-chip') || 'All';
+          commitState({
+            ...appState,
+            filters: { ...appState.filters, category: cat },
+          });
+        });
+      });
+
+      const resetFiltersBtn = document.getElementById('mp-clear-filters-btn');
+      if (resetFiltersBtn) {
+        resetFiltersBtn.addEventListener('click', () => {
+          commitState({
+            ...appState,
+            filters: { search: '', category: 'All', level: 'All', sort: 'rating-desc' },
+          });
+        });
+      }
+
+      const resetFiltersInlineBtn = document.getElementById('mp-clear-filters-inline');
+      if (resetFiltersInlineBtn) {
+        resetFiltersInlineBtn.addEventListener('click', () => {
+          commitState({
+            ...appState,
+            filters: { search: '', category: 'All', level: 'All', sort: 'rating-desc' },
+          });
+        });
+      }
+
+      document.querySelectorAll('.book-offer-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const offerId = btn.getAttribute('data-offer-id');
+          if (offerId) {
+            openBookingModal(offerId);
+          }
+        });
+      });
+
+      document.getElementById('banner-goto-sessions')?.addEventListener('click', () => {
+        commitState({ ...appState, activeTab: 'My Sessions' });
+      });
+
+      document.getElementById('banner-goto-wallet')?.addEventListener('click', () => {
+        commitState({ ...appState, activeTab: 'Wallet' });
+      });
+
+      const bannerDismiss = document.getElementById('banner-dismiss-conf');
+      if (bannerDismiss) {
+        bannerDismiss.addEventListener('click', () => {
+          commitState({
+            ...appState,
+            lastBookingConfirmation: null,
+          });
+        });
+      }
+
+      const exportCsvBtn = document.getElementById('export-ledger-csv-btn');
+      if (exportCsvBtn) {
+        exportCsvBtn.addEventListener('click', handleExportLedgerCsv);
+      }
+
+      document.querySelectorAll('.ledger-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          commitState({
+            ...appState,
+            ledgerFilter: btn.getAttribute('data-ledger-filter'),
+          });
+        });
+      });
+
+      document.querySelectorAll('.session-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          commitState({
+            ...appState,
+            sessionFilter: btn.getAttribute('data-session-filter'),
+          });
+        });
+      });
+
+      document.querySelectorAll('.session-view-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          commitState({
+            ...appState,
+            sessionViewMode: btn.getAttribute('data-session-view'),
+          });
+        });
+      });
+
+      document.querySelectorAll('.cancel-session-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sessionId = btn.getAttribute('data-cancel-session-id');
+          if (sessionId) openCancelSessionModal(sessionId);
+        });
+      });
+
+      document.querySelectorAll('.rating-select').forEach((sel) => {
+        sel.addEventListener('change', (e) => {
+          const sessionId = sel.getAttribute('data-rating-select-id');
+          if (sessionId) {
+            ratingDrafts[sessionId] = Number(e.target.value);
+          }
+        });
+      });
+
+      document.querySelectorAll('.submit-rating-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sessionId = btn.getAttribute('data-rate-session-id');
+          if (sessionId) handleSubmitRating(sessionId);
+        });
+      });
+
+      const addSlotBtn = document.getElementById('add-draft-slot-btn');
+      if (addSlotBtn) {
+        addSlotBtn.addEventListener('click', () => {
+          const dtInput = document.getElementById('draft-slot-datetime');
+          const parsedMs = dtInput ? new Date(dtInput.value).getTime() : NaN;
+          if (!Number.isFinite(parsedMs) || parsedMs <= Date.now()) {
+            showToast('Please select a valid future date and time.', 'error');
+            return;
+          }
+          if (draftOfferSlots.includes(parsedMs)) {
+            showToast('That time slot is already in your list.', 'error');
+            return;
+          }
+          draftOfferSlots = [...draftOfferSlots, parsedMs].sort((a, b) => a - b);
+          renderApp();
+        });
+      }
+
+      document.querySelectorAll('.remove-draft-slot-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-remove-slot-idx'));
+          if (Number.isInteger(idx) && idx >= 0) {
+            draftOfferSlots = draftOfferSlots.filter((_, i) => i !== idx);
+            renderApp();
+          }
+        });
+      });
+
+      const createOfferForm = document.getElementById('create-offer-form');
+      if (createOfferForm) {
+        createOfferForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          handleCreateOffer(createOfferForm);
+        });
+      }
+
+      document.querySelectorAll('.mark-completed-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sessionId = btn.getAttribute('data-complete-session-id');
+          if (sessionId) handleMarkCompleted(sessionId);
+        });
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const backdrop = document.getElementById('modal-backdrop');
+        if (backdrop && !backdrop.classList.contains('hidden')) {
+          closeModal();
+        }
+      }
+    });
+
+    document.getElementById('modal-backdrop')?.addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'modal-backdrop') {
+        closeModal();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        appState = loadState();
+        renderApp();
+      } catch (err) {
+        appState = createSeedState();
+        saveState(appState);
+        renderApp();
+      }
+    });
+  </script>
+</body>
+</html>
